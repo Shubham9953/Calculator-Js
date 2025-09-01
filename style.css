@@ -1,0 +1,103 @@
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #222;
+  overflow: hidden; /* extra scroll hatao */
+}
+
+.calculator {
+  background: #333;
+  border-radius: 16px;
+  overflow: hidden;
+  width: 95%;              /* full width on small screens */
+  max-width: 500px;        /* bada screen par limit */
+  min-width: 260px;        /* chhoti screen par compact */
+  box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+}
+
+.display {
+  background: #111;
+  color: #0f0;
+  padding: clamp(10px, 2vw, 20px);
+  text-align: right;
+  word-wrap: break-word;
+  overflow-x: auto;
+}
+
+#exp {
+  font-size: clamp(12px, 1.5vw, 20px);
+  min-height: 20px;
+  color: #aaa;
+}
+
+#res {
+  font-size: clamp(18px, 4vw, 36px);
+  min-height: 28px;
+}
+
+.keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.key {
+  padding: clamp(10px, 2.5vw, 22px);
+  font-size: clamp(12px, 2vw, 20px);
+  border: 1px solid #444;
+  background: #555;
+  color: white;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.key:hover {
+  background: #666;
+  transform: scale(1.05);
+}
+
+.key[data-op],
+.key[data-action="eq"] {
+  background: #f57c00;
+}
+
+.key[data-op]:hover,
+.key[data-action="eq"]:hover {
+  background: #e65100;
+}
+
+/* 📱 Small mobile (<=400px) */
+/* 📱 Extra Small Mobiles (<=400px) */
+@media (max-width: 400px) {
+  .calculator {
+    width: 100%;
+     margin: 10px;
+    border-radius: 10px;
+  }
+
+  .display {
+    padding: 8px 10px;
+   
+  }
+
+  #exp {
+    font-size: 12px;
+  }
+
+  #res {
+    font-size: 18px;
+  }
+
+  .keys {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .key {
+    padding: 10px;          /* buttons chhote */
+    font-size: 12px;        /* text chhota */
+    border: 1px solid #333;
+  }
+}
